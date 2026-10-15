@@ -1,0 +1,8 @@
+{
+    "The :attribute field must be a valid CPF.": "O campo :attribute deve ser um CPF válido.",
+    "The :attribute field must be a valid CNPJ.": "O campo :attribute deve ser um CNPJ válido.",
+    "CPF": "CPF",
+    "CNPJ": "CNPJ",
+    "Enter your CPF and we'll send you a password reset link.": "Informe seu CPF e enviaremos um link para redefinir sua senha.",
+    "Enter your CNPJ and we'll send you a password reset link.": "Informe seu CNPJ e enviaremos um link para redefinir sua senha."
+}
