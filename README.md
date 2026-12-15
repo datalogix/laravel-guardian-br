@@ -6,7 +6,7 @@
 composer require datalogix/laravel-guardian-br
 ```
 
-Installation, options and pages: **[docs](docs/br.md)**
+Documentation: **[docs](docs/br.md)**
 
 ## Testing
 

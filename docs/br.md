@@ -1,6 +1,6 @@
 # Brazilian identifiers
 
-Brazilian identifiers for Laravel Guardian: log in with a CPF or a CNPJ, and their validation rules.
+> Brazilian identifiers for [Laravel Guardian](https://github.com/datalogix/laravel-guardian): log in with a CPF or a CNPJ, and their validation rules.
 
 ## Installation
 
@@ -8,17 +8,16 @@ Brazilian identifiers for Laravel Guardian: log in with a CPF or a CNPJ, and the
 composer require datalogix/laravel-guardian-br
 ```
 
-There is no plugin to add: choose the identifier of the fortress.
+There is no plugin to add: choose the [identifier](https://github.com/datalogix/laravel-guardian/blob/main/docs/fortresses.md#id-default-and-guard) of the fortress.
 
 ```php
-use Datalogix\Guardian\Fortress;
-use Datalogix\Guardian\Guardian;
 use Datalogix\GuardianBr\Enums\BrazilianIdentifier;
 
-Guardian::registerFortress(Fortress::make()->product()->default()->identifierType(BrazilianIdentifier::Cpf));
+Fortress::make()->product()->default()->identifierType(BrazilianIdentifier::Cpf);
 ```
 
-The users table needs the `cpf` or `cnpj` column. Registration also asks for the e-mail, kept in the `email` column.
+- The package has no migration: add a unique `cpf` or `cnpj` column to the users table yourself.
+- Registration still asks for the e-mail, kept in the `email` column.
 
 ## Identifiers
 
@@ -42,8 +41,8 @@ $request->validate(['cpf' => ['required', new Cpf], 'cnpj' => ['nullable', new C
 
 ## Phone numbers
 
-With the [two-factor plugin](https://github.com/datalogix/laravel-guardian-two-factor/blob/main/docs/two-factor.md), a mobile number typed without the country code is taken as Brazilian (`55`). Set `GUARDIAN_TWO_FACTOR_PHONE_COUNTRY_CODE`, or `phoneCountryCode` on a fortress, for another country.
+With the [two-factor plugin](https://github.com/datalogix/laravel-guardian-two-factor/blob/main/docs/two-factor.md), a mobile number typed without the country code is taken as Brazilian (`55`), unless `guardian-two-factor.phone_country_code` (`GUARDIAN_TWO_FACTOR_PHONE_COUNTRY_CODE`) or the `phoneCountryCode` of a fortress says otherwise.
 
-## Documentation
+## Publishing
 
-- [Publishing](https://github.com/datalogix/laravel-guardian/blob/main/docs/plugins.md#publishing): `guardian-br-lang`
+It publishes with [the tags of Guardian](https://github.com/datalogix/laravel-guardian/blob/main/docs/plugins.md#publishing), plus `guardian-br-lang`: it has no config.
