@@ -4,6 +4,9 @@ namespace Datalogix\GuardianBr\Rules\Concerns;
 
 trait ValidatesCheckDigit
 {
+    /**
+     * @param  array<int, int>  $weights
+     */
     private function checkDigit(string $value, int $length, array $weights): int
     {
         $sum = 0;

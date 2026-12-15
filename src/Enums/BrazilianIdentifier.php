@@ -2,15 +2,12 @@
 
 namespace Datalogix\GuardianBr\Enums;
 
-use Datalogix\Guardian\Contracts\Identifier;
-use Datalogix\Guardian\Enums\Concerns\ChecksUniqueIdentifier;
+use Datalogix\Guardian\Contracts\IdentifierType;
 use Datalogix\GuardianBr\Rules\Cnpj;
 use Datalogix\GuardianBr\Rules\Cpf;
 
-enum BrazilianIdentifier: string implements Identifier
+enum BrazilianIdentifier: string implements IdentifierType
 {
-    use ChecksUniqueIdentifier;
-
     case Cpf = 'cpf';
     case Cnpj = 'cnpj';
 
@@ -37,9 +34,9 @@ enum BrazilianIdentifier: string implements Identifier
         };
     }
 
-    public function rules(array $extra = []): array
+    public function rules(): array
     {
-        return ['required', 'string', $this === self::Cpf ? new Cpf : new Cnpj, ...$extra];
+        return ['required', 'string', $this === self::Cpf ? new Cpf : new Cnpj];
     }
 
     /**
@@ -53,18 +50,21 @@ enum BrazilianIdentifier: string implements Identifier
     public function field(): array
     {
         return [
-            'label' => $this->label(),
             'type' => 'text',
             // An alphanumeric CNPJ has letters.
             'inputmode' => $this === self::Cpf ? 'numeric' : 'text',
             'autocomplete' => 'username',
             'placeholder' => $this === self::Cpf ? '000.000.000-00' : '00.000.000/0000-00',
-            // The masks of tallkit.
-            'mask' => $this->value,
-            'forgotPasswordDescription' => __(match ($this) {
-                self::Cpf => "Enter your CPF and we'll send you a password reset link.",
-                self::Cnpj => "Enter your CNPJ and we'll send you a password reset link.",
-            }),
+            // An alphanumeric CNPJ has letters in its first 12 characters (`*`), never in the check digits.
+            'mask' => $this === self::Cpf ? '999.999.999-99' : '**.***.***/****-99',
         ];
+    }
+
+    public function forgotPasswordDescription(): string
+    {
+        return match ($this) {
+            self::Cpf => __("Enter your CPF and we'll send you a password reset link."),
+            self::Cnpj => __("Enter your CNPJ and we'll send you a password reset link."),
+        };
     }
 }

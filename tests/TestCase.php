@@ -2,8 +2,8 @@
 
 namespace Datalogix\GuardianBr\Tests;
 
+use Datalogix\Guardian\Testing\TestCase as GuardianTestCase;
 use Datalogix\GuardianBr\BrServiceProvider;
-use Datalogix\GuardianPluginKit\Testing\TestCase as GuardianTestCase;
 
 /**
  * Guardian's own test case, with the package installed.
