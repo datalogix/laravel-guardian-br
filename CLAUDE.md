@@ -13,7 +13,7 @@ composer lint                                  # Pint (--test), PHPStan and Rect
 ```
 
 - The core comes from `../laravel-guardian` through a symlinked path repository; without that folder, as in CI, from Packagist. A change the package needs from the core is made in `../laravel-guardian`, never worked around here.
-- CI: `.github/workflows/datalogix.yml` calls the shared `datalogix/workflows` package pipeline; `.github/workflows/tests.yml` calls the core's `plugin.yml` with only `inertia` on.
+- CI: `.github/workflows/datalogix.yml` calls the shared `datalogix/workflows` package pipeline, with `variants` (the tests without each optional package and with inertia-laravel 2); `.github/workflows/tests.yml` calls the core's `plugin.yml` with both inputs off.
 
 ## Tests
 
@@ -41,3 +41,5 @@ Shared by every plugin and copied from the core's `CLAUDE.md` and `docs/writing-
 - Before 1.0, breaking changes are done directly (commits like `refactor!:`, released as the next minor), with no `@deprecated` shims or fallbacks.
 - English texts are the translation keys; new strings also go in `resources/lang/pt_BR.json`. `tests/Unit/TranslationsTest.php` checks them.
 - Docs: `docs/<plugin>.md` and its `docs/README.md` menu, in the order of `docs/writing-plugins.md#conventions`; links to the core or another plugin are their GitHub URLs. The README only links to them and tells how to test.
+- Issues and pull requests: English
+- Commits: Conventional Commits
