@@ -13,7 +13,7 @@ composer lint                                  # Pint (--test), PHPStan and Rect
 ```
 
 - The core comes from `../laravel-guardian` through a symlinked path repository; without that folder, as in CI, from Packagist. A change the package needs from the core is made in `../laravel-guardian`, never worked around here.
-- CI: `.github/workflows/datalogix.yml` calls the shared `datalogix/workflows` package pipeline; `.github/workflows/tests.yml` calls the core's `plugin.yml` with only `inertia` on.
+- CI: `.github/workflows/datalogix.yml` calls the shared `datalogix/workflows` package pipeline, with `variants` (the tests without each optional package and with inertia-laravel 2); `.github/workflows/tests.yml` calls the core's `plugin.yml` with both inputs off.
 
 ## Tests
 
